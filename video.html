@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Digi Grow - Video Dekho</title>
+<script>
+var videoId = "GXTqRWqZnq0";
+var webUrl = "https://www.youtube.com/watch?v=" + videoId;
+function openApp() {
+  var ua = navigator.userAgent || "";
+  if (/android/i.test(ua)) {
+    window.location.href = "intent://www.youtube.com/watch?v=" + videoId + "#Intent;package=com.google.android.youtube;scheme=https;S.browser_fallback_url=" + encodeURIComponent(webUrl) + ";end";
+  } else if (/iphone|ipad|ipod/i.test(ua)) {
+    window.location.href = "youtube://www.youtube.com/watch?v=" + videoId;
+    setTimeout(function(){ window.location.href = webUrl; }, 1200);
+  } else {
+    window.location.href = webUrl;
+  }
+}
+window.onload = function(){ setTimeout(openApp, 300); };
+</script>
+<style>body{font-family:sans-serif;background:#0f0f0f;color:#fff;text-align:center;padding:60px 20px}a{display:inline-block;background:#ff0000;color:#fff;padding:16px 32px;border-radius:30px;text-decoration:none;font-size:20px;font-weight:bold}</style>
+</head>
+<body>
+<h2>Video YouTube app me khul raha hai...</h2>
+<p>Na khule to neeche wala button dabao</p>
+<a href="#" onclick="openApp();return false;">▶ YouTube Par Dekho</a>
+</body>
+</html>
