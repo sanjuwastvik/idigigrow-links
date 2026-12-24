@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Digi Grow - Watch Video</title>
+<script>
+  var videoId = "CSq2AtQ6_zQ";
+  var appLink = "vnd.youtube://" + videoId;
+  var webLink = "https://www.youtube.com/watch?v=" + videoId;
+  var isAndroid = /Android/i.test(navigator.userAgent);
+  var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if (isAndroid) {
+    window.location.href = "intent://www.youtube.com/watch?v=" + videoId + "#Intent;package=com.google.android.youtube;scheme=https;end";
+    setTimeout(function(){ window.location.href = webLink; }, 1500);
+  } else if (isIOS) {
+    window.location.href = appLink;
+    setTimeout(function(){ window.location.href = webLink; }, 1500);
+  } else {
+    window.location.href = webLink;
+  }
+</script>
+</head>
+<body style="font-family:sans-serif;text-align:center;padding:40px;">
+<p>Opening YouTube app...</p>
+<p><a id="fallback" href="#">Tap here if it doesn't open</a></p>
+<script>document.getElementById("fallback").href = webLink;</script>
+</body>
+</html>
