@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Digi Grow - YouTube Channel</title>
+<script>
+(function () {
+  var webUrl = "https://www.youtube.com/@sanjuwastvik";
+  var ua = navigator.userAgent || "";
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua);
+  if (isAndroid) {
+    window.location.href = "intent://www.youtube.com/@sanjuwastvik#Intent;package=com.google.android.youtube;scheme=https;end";
+    setTimeout(function () { window.location.href = webUrl; }, 1500);
+  } else if (isIOS) {
+    window.location.href = "vnd.youtube://www.youtube.com/@sanjuwastvik";
+    setTimeout(function () { window.location.href = webUrl; }, 1500);
+  } else {
+    window.location.replace(webUrl);
+  }
+})();
+</script>
+</head>
+<body>
+<p>Opening YouTube... <a href="https://www.youtube.com/@sanjuwastvik">Tap here if it does not open</a></p>
+</body>
+</html>
